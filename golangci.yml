@@ -1,6 +1,5 @@
 version: "2"
 run:
-  go: 1.23
   concurrency: 4
   timeout: 10m
 linters:
@@ -8,7 +7,7 @@ linters:
   enable:
     - asasalint
     - asciicheck
-    - gomodguard
+    - gomodguard_v2
     - goprintffuncname
     - govet
     - ineffassign
@@ -21,6 +20,11 @@ linters:
     - unconvert
     - unused
     - whitespace
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - prealloc
 formatters:
   enable:
     - gofmt
